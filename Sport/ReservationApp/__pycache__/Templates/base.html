@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Salle de Sport{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #007aff;
+      --primary-dark: #005ecb;
+      --background: #f5f7ff;
+      --text-dark: #0a192f;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: var(--white);
+      border-bottom: 1px solid #e5e8ef;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      font-weight: 500;
+    }
+
+    .navbar-brand {
+      color: var(--text-dark) !important;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    .navbar-nav .nav-link {
+      color: var(--text-dark) !important;
+      margin-right: 1rem;
+      transition: color 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--primary) !important;
+    }
+
+    /* Boutons */
+    .btn-main {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 8px 20px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-main:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 122, 255, 0.2);
+    }
+
+    /* SECTION HERO */
+    .hero-section {
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 100px 10%;
+      flex-wrap: wrap;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+      margin: 60px auto;
+      max-width: 1200px;
+      position: relative;
+    }
+
+    .hero-image {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .hero-text {
+      max-width: 550px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 35px;
+    }
+
+    .hero-image img {
+      max-width: 420px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.05);
+    }
+
+    /* CONTENU PRINCIPAL */
+    main.container {
+      background-color: var(--white);
+      padding: 60px 40px;
+      margin-top: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      max-width: 1100px;
+    }
+
+    h2 {
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    p {
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--white);
+      border-top: 1px solid #e5e8ef;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      color: #666;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 992px) {
+      .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 70px 20px;
+      }
+      .hero-image img {
+        margin-top: 30px;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light py-3">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="">🏋️‍♀️ STAY FIT 🏋️‍♀️</a>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'abonnement_liste' %}" class="btn-main" style="margin-left:20px;">Voir mon abonnement</a>
+      {% endif %}
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          {% if user.is_authenticated %}
+            <li class="nav-item"><a class="nav-link" href="#"></a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Déconnexion</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="#">Connexion</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">S’abonner</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-text">
+      <h1>Rejoignez votre <br><strong>salle de sport connectée</strong></h1>
+      <p>Des programmes personnalisés, des coachs experts et des cours adaptés à votre rythme. Transformez votre énergie en résultats durables.</p>
+      <a href="{% url 'liste_Cours' %}" class="btn-main">Découvrir nos cours</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="{% static 'img/salle.png' %}" alt="Athlète en salle de sport">
+    </div>
+  </section>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; {{ now|date:"Y" }}🏋️‍♀️ STAY FIT 🏋️‍♀️— Tous droits réservés |
+    <a href="#">Mentions légales</a> | <a href="#">Contact</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
